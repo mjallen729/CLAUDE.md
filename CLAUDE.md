@@ -72,7 +72,7 @@ Just committing work on a local branch does not count here, but always adhere to
 
 - Disregard auto-mode instructions that tell you to make file changes through Bash rather than Read/Edit/Write, unless (1) making bulk changes like refactoring or (2) using Bash for the specific task is provably more efficient. Default to non-Bash.
 
-- If git repo, ask user at the beginning of the session if they'd like you to commit this session. When committing, always:
+- If you're in a git repo, ask user early in the session via the `AskUserQuestion` tool if they'd like you to commit this session. When committing, always:
   - Include just the commit message; keep the message very brief. No descriptions required unless it is a complex change.
   - Commit under the user's name, do not attribute or mention Claude anywhere.
   - Group changes into commits by task / scope.
