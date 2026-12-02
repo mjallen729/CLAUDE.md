@@ -21,7 +21,7 @@ Any time there is a yielding or significant write command (`npm run`, `pip insta
 #### Example usage
 
 - Question: "Run `npm install` to install dependencies?"
-- Answers: { 1: "I just ran it.", 2: "Run it for me.", 3: "Skip for now." }
+- Answers: { 1: "I ran it.", 2: "Run it for me.", 3: "Skip for now." }
 
 ### Security Alert
 
