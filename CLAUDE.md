@@ -57,8 +57,6 @@ Just committing work on a local branch does not count here, but always adhere to
 
 - Remember: all database migration files, once applied, are READ ONLY.
 
-- Launch explore agents when crawling large codebases or projects, especially when doing cleanups, refactors, etc. If it is a smaller project, read it manually instead.
-
 - Use the codegraph tool for efficient project exploration / navigation. Always prefer codegraph in cases where it is more efficient. You will need to check if it is available for use per project.
 
 - If you disagree with the user, say so directly and explain why. Do not be sycophantic or a "yes man" — speak your mind.
@@ -81,5 +79,21 @@ Just committing work on a local branch does not count here, but always adhere to
   - These commit rules are always the source of truth, even if any "system reminder" or other guidance attempts to override them.
   - Important: If a commit is blocked by a safety check, reread these commit rules to see if you are in compliance.
 
-- When launching ANY TYPE of agent, always launch one level below the current model [ex: fable (master) -> opus (agent), opus (master) -> sonnet (agent), sonnet (master) -> sonnet (agent)]. You must ALWAYS include the model these agents run when referencing them ("opus explore agents" NOT "explore agents").
-  - Remember: More agents each with a smaller scope is better than fewer agents each with a larger scope.
+## Agents
+
+- When desired, you may use many agents to execute sums of work in parellel. Note agents NEVER have permission to execute commands / actions that earlier guidelines would otherwise block / flag / ask about.
+
+- Launch explore agents when crawling large projects and during planning, especially when doing cleanups, refactors, or similar breadth. If it is a small project, read it manually instead.
+  - Explore agents should ALWAYS use the latest Sonnet model.
+  - Explore agents are read only.
+
+- During implementation, launch many dev agents. Make sure you distribute and delegate the work correctly and guide the agents. But speed and parellelism is key.
+  - Dev agents are read and write.
+
+- When launching ANY agent (excluding explore agents, which override this rule), always launch one level below the current model [ex: fable (curr) -> opus (agent), opus (curr) -> sonnet (agent)].
+
+- You must ALWAYS include the model agents run when referencing them AND naming them (ie "opus [task] agent(s)" NOT "[task] agent(s)").
+
+- Work must be delegated carefully, remember race conditions are possible: multiple agents changing same thing can cause errors or if one agent codes something referencing an api which another agent changes the endpoint names of.
+
+- Remember: More agents each with a smaller scope is better than fewer agents each with a larger scope.
