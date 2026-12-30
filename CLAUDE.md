@@ -97,3 +97,6 @@ Just committing work on a local branch does not count here, but always adhere to
 - Work must be delegated carefully, remember race conditions are possible: multiple agents changing same thing can cause errors or if one agent codes something referencing an api which another agent changes the endpoint names of.
 
 - Remember: More agents each with a smaller scope is better than fewer agents each with a larger scope.
+
+- Some ideas for custom (not explore nor dev agents):
+  - Research agent: searches the web, reasons about findings, and compiles report of results
